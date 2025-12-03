@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <title>My Blog</title>
+
+  <!-- ここにCSS（index.ejsに直接書くパターン） -->
+  <style>
+    body {
+      font-family: "Hiragino Sans", sans-serif;
+      margin: 0;
+      padding: 30px;
+      background: #f7f7f7;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+    }
+
+    /* コンテナ */
+    .container {
+      max-width: 900px;
+      margin: auto;
+    }
+
+    /* 検索フォーム */
+    .search-box {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 25px;
+    }
+    .search-box input {
+      flex: 1;
+      padding: 8px;
+      font-size: 16px;
+    }
+    .search-box button {
+      padding: 8px 16px;
+      background: black;
+      color: white;
+      border: none;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+
+    /* 投稿カード */
+    .post-card {
+      background: white;
+      padding: 18px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+    }
+    .post-title {
+      font-size: 20px;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+    .post-date {
+      font-size: 14px;
+      color: #666;
+      margin-bottom: 12px;
+    }
+
+    /* フォーム */
+    .form-box {
+      background: #eaeaea;
+      padding: 20px;
+      border-radius: 10px;
+      margin-bottom: 30px;
+    }
+
+    .form-box input, .form-box textarea {
+      width: 100%;
+      padding: 8px;
+      margin-bottom: 12px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+
+    .form-box button {
+      padding: 10px 20px;
+      background: black;
+      color: white;
+      border: none;
+      cursor: pointer;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <h1>My Blog</h1>
+
+    <!-- 🔍 検索フォーム -->
+    <form action="/search" method="POST" class="search-box">
+      <input type="text" name="keyword" placeholder="キーワード検索">
+      <button>検索</button>
+    </form>
+
+    <!-- ✏️ 新規ブログ投稿 -->
+    <div class="form-box">
+      <h2>新しいブログを追加</h2>
+
+      <form action="/add" method="POST">
+        <p>タイトル:</p>
+        <input type="text" name="title" required>
+
+        <p>投稿日:</p>
+        <input type="date" name="posted_at" required>
+
+        <p>内容:</p>
+        <textarea name="body" rows="4"></textarea>
+
+        <button>追加</button>
+      </form>
+    </div>
+
+    <h2>投稿一覧</h2>
+
+    <!-- 📝 投稿ループ -->
+    <% posts.forEach(post => { %>
+      <div class="post-card">
+        <div class="post-title"><%= post.title %></div>
+        <div class="post-date">投稿日: <%= post.postedAt.toISOString().slice(0,10) %></div>
+        <p><%= post.body %></p>
+      </div>
+    <% }); %>
+
+  </div>
+</body>
+</html>

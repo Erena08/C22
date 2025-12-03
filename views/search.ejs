@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <title>検索結果</title>
+
+  <style>
+    body {
+      font-family: "Hiragino Sans", sans-serif;
+      margin: 0;
+      padding: 30px;
+      background: #f7f7f7;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: auto;
+    }
+
+    h1 {
+      margin-bottom: 25px;
+    }
+
+    .post-card {
+      background: white;
+      padding: 18px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+    }
+
+    .post-title {
+      font-size: 20px;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    .post-date {
+      font-size: 14px;
+      color: #666;
+      margin-bottom: 12px;
+    }
+
+    /* 戻るボタン */
+    .back-btn {
+      padding: 10px 20px;
+      background: black;
+      color: white;
+      text-decoration: none;
+      display: inline-block;
+      margin-top: 25px;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+
+    <h1>キーワード検索結果 「<%= keyword %>」</h1>
+
+    <% if (posts.length === 0) { %>
+      <p>該当する記事はありませんでした。</p>
+    <% } %>
+
+    <% posts.forEach(post => { %>
+      <div class="post-card">
+        <div class="post-title"><%= post.title %></div>
+        <div class="post-date">投稿日: <%= post.postedAt.toISOString().slice(0,10) %></div>
+        <p><%= post.body %></p>
+      </div>
+    <% }) %>
+
+    <a href="/" class="back-btn">← 戻る</a>
+
+  </div>
+</body>
+</html>
